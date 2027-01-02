@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cashier">
+<meta name="theme-color" content="#F4F5F9">
+<link rel="manifest" href="../../manifest.json">
+<link rel="apple-touch-icon" href="../../icon-180.png">
+<title>Cashier</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app"><div class="splash"><div class="logo"></div></div></div>
+<script src="js/web.js"></script>
+<script src="js/seed.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/store.js"></script>
+<script src="js/fb.js"></script>
+<script src="js/clock.js"></script>
+<script src="js/sync.js"></script>
+<script src="js/print.js"></script>
+<script src="js/update.js"></script>
+<script src="js/app.js"></script>
+<script src="js/screens-sales.js"></script>
+<script src="js/xlsx.js"></script>
+<script src="js/screens-stock.js"></script>
+<script src="js/screens-money.js"></script>
+<script src="js/screens-admin.js"></script>
+<script src="js/report-img.js"></script>
+<script src="js/qr.js"></script>
+<script src="js/rassets.js"></script>
+<script src="js/receipt.js"></script>
+<script src="js/sync-ui.js"></script>
+<script src="js/screens-reports.js"></script>
+<script src="js/daynotif.js"></script>
+<script src="js/barcode.js"></script>
+<script src="js/errlog.js"></script>
+<script src="js/notices.js"></script>
+<script src="js/devset.js"></script>
+<script>
+  window.addEventListener('error', function (e) {
+    try { var n = document.createElement('div'); n.className = 'toast'; n.textContent = 'خطأ: ' + (e.message || e); document.body.appendChild(n); setTimeout(function () { n.remove(); }, 4000); } catch (x) {}
+  });
+  function bad(e) { document.getElementById('app').innerHTML = '<div style="padding:30px">حصلت مشكلة في التشغيل: ' + (e && e.message) + '</div>'; }
+  function go() { try { App.init(); } catch (e) { bad(e); } }
+  if (window.CASHIER_READY) window.CASHIER_READY.then(go, bad); else go();
+</script>
+</body>
+</html>
